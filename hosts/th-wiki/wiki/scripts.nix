@@ -2,6 +2,8 @@
   runCommand,
   makeWrapper,
   runtimeShell,
+  systemd,
+  lib,
 
   wikiPhp,
   wikiPkg,
@@ -26,7 +28,7 @@ runCommand "mediawiki-scripts"
     #!${runtimeShell}
     become=(exec)
     if [[ "$(id -u)" != ${wikiUser} ]]; then
-      become=(exec /run/wrappers/bin/sudo -u ${wikiUser} --)
+      become=(exec ${lib.getExe' systemd "run0"} --user ${wikiUser} --)
     fi
     "${"$"}{become[@]}" ${placeholder "out"}/bin/mediawiki-maintenance \
     EOF
