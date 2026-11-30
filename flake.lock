@@ -11,11 +11,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792835167,
-        "narHash": "sha256-kcfeU49GpR0ywkFaVE7PA+1cSV5gFJTDuQypLcRAQUM=",
+        "lastModified": 1796011548,
+        "narHash": "sha256-LpvGMJAuFxX7ds1aUNn7ybVQZ48a4L081ELgQ9JKM/s=",
         "owner": "arconyx",
         "repo": "core",
-        "rev": "3f9228617efe6cc8cf143987e4177e1ac18392c0",
+        "rev": "c259bd1d0ab5bdd1f85622187d9d84ff0955147c",
         "type": "github"
       },
       "original": {
