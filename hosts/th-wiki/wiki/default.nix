@@ -9,7 +9,7 @@ let
 
   # php version
   # https://www.mediawiki.org/wiki/Compatibility#PHP
-  php = pkgs.php83;
+  php = pkgs.php85;
 
   # user for php and stuff
   user = "mediawiki";

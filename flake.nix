@@ -119,7 +119,7 @@
             # hash = nixpkgs.lib.fakeHash;
           };
           mediawiki = unstablePkgs.callPackage ./hosts/th-wiki/wiki/mediawiki.nix {
-            php = unstablePkgs.php83;
+            php = unstablePkgs.php85;
           };
         }
       );
