@@ -7,8 +7,21 @@ updates:
     directory: "/" # Location of package manifests
     schedule:
       interval: "daily"
+    cooldown:
+      default-days: 3
+      exclude:
+        # These may have security updates and dependabot can't tell
+        - nixpkgs
+        - nixpkgs-unstable
+        # These are under my control
+        - core
+        - thm-modpack
+        # nix-minecraft might also have security updates but it's also operated
+        # by a stranger, so we won't rush to update it
   - package-ecosystem: "github-actions" # See documentation for possible values
     directory: "/"
     schedule:
       interval: "daily"
+    cooldown:
+      default-days: 5
 
