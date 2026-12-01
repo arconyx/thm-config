@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v6.1.0
 
       - name: Nix Quick Install
-        uses: nixbuild/nix-quick-install-action@v34
+        uses: canidae-solutions/lix-quick-install-action@v5.0.0
 
       - name: Restore and save Nix store
         uses: nix-community/cache-nix-action@v7.0.2
