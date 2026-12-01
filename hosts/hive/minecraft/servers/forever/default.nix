@@ -3,10 +3,7 @@
   ...
 }:
 let
-  modpack = pkgs.fetchPackwizModpack {
-    src = ./packwiz;
-    packHash = "sha256-0BMlppgIzlGsbIyn+ruTN8DFA+Oy0Fs5dOFKMCQSrRM=";
-  };
+  modpack = pkgs.callPackage ./modpack.nix { };
 in
 {
   thm.services.minecraft.servers.forever = {

@@ -113,9 +113,10 @@
         in
         {
           nbted = pkgs.callPackage ./units/minecraft/nbted.nix { };
-          forever-modpack = nix-minecraft.legacyPackages.${system}.fetchPackwizModpack {
-            src = ./hosts/hive/minecraft/servers/forever/packwiz;
-            # packHash = nixpkgs.lib.fakeHash;
+          forever-modpack = pkgs.callPackage ./hosts/hive/minecraft/servers/forever/modpack.nix {
+            fetchPackwizModpack = nix-minecraft.legacyPackages.${system}.fetchPackwizModpack;
+            # Enable to find new hash
+            # hash = nixpkgs.lib.fakeHash;
           };
           mediawiki = unstablePkgs.callPackage ./hosts/th-wiki/wiki/mediawiki.nix {
             php = unstablePkgs.php83;
