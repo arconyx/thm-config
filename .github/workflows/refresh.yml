@@ -16,7 +16,7 @@ jobs:
       contents: write
 
     steps:
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v7.0.1
 
       - name: Nix Quick Install
         uses: canidae-solutions/lix-quick-install-action@v5.0.0
