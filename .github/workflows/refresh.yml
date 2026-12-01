@@ -18,8 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
-      - name: Nix Quick Install
-        uses: canidae-solutions/lix-quick-install-action@v5.0.0
+      - name: Nix Install
+        uses: samueldr/lix-gha-installer-action@v2026-06-15
 
       - name: Restore and save Nix store
         uses: nix-community/cache-nix-action@v7.0.2

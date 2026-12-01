@@ -5,27 +5,27 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/check.yml':
         - 'actions/checkout@v7.0.1'
-        - 'canidae-solutions/lix-quick-install-action@v5.0.0'
+        - 'samueldr/lix-gha-installer-action@v2026-06-15'
     '.github/workflows/dependabot-merge.yml':
         - 'dependabot/fetch-metadata@v3.1.0'
     '.github/workflows/nix-github-actions.yml':
         - 'actions/checkout@v7.0.1'
-        - 'canidae-solutions/lix-quick-install-action@v5.0.0'
+        - 'samueldr/lix-gha-installer-action@v2026-06-15'
     '.github/workflows/refresh.yml':
         - 'actions/checkout@v7.0.1'
-        - 'canidae-solutions/lix-quick-install-action@v5.0.0'
         - 'nix-community/cache-nix-action@v7.0.2'
+        - 'samueldr/lix-gha-installer-action@v2026-06-15'
 dependencies:
+    'actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830':
+        ref: 'v4.3.0'
+        commit: 'sha1-0057852bfaa89a56745cba8c7296529d2fc39830'
+        owner_id: 44036562
+        repo_id: 215566462
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'canidae-solutions/lix-quick-install-action@v5.0.0':
-        ref: 'v5.0.0'
-        commit: 'sha1-8ccd1622179c3881955a55d538670c43e4e22c06'
-        owner_id: 204173280
-        repo_id: 953931727
     'dependabot/fetch-metadata@v3.1.0':
         ref: 'v3.1.0'
         commit: 'sha1-25dd0e34f4fe68f24cc83900b1fe3fe149efef98'
@@ -36,3 +36,10 @@ dependencies:
         commit: 'sha1-7df957e333c1e5da7721f60227dbba6d06080569'
         owner_id: 33221035
         repo_id: 660071037
+    'samueldr/lix-gha-installer-action@v2026-06-15':
+        ref: 'v2026-06-15'
+        commit: 'sha1-a0fee77b2a98bb7c5c0ed7ae6d6ad4903dbdad0d'
+        owner_id: 132835
+        repo_id: 919168150
+        uses:
+            - 'actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830'

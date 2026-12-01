@@ -8,12 +8,12 @@ permissions:
     contents: read
 
 jobs:
-    build:
+    check:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout
               uses: actions/checkout@v7.0.1
             - name: Install nix
-              uses: canidae-solutions/lix-quick-install-action@v5.0.0
+              uses: samueldr/lix-gha-installer-action@v2026-06-15
             - name: Check flake
               run: nix flake check --all-systems --show-trace
