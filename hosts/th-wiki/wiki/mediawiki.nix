@@ -37,6 +37,7 @@ let
   # Use `null` instead of path to enable extensions that are part of MediaWiki.
   extensions =
     let
+      extensionsTargetVersion = "1.46";
       wsoAuth = php.buildComposerProject2 {
         pname = "WSOAuth";
         version = "9.0.1";
@@ -44,8 +45,8 @@ let
         src = fetchFromGitHub {
           owner = "wikimedia";
           repo = "mediawiki-extensions-WSOAuth";
-          rev = "0446006745db1fc8665587c5304f2d890e8c0fedC";
-          hash = "sha256-kse2OlTbgAPCIiV83/+UTRXg+R+oLM8WPan13z15Q9k=";
+          rev = "63da4d1e21cec7d9af97e3a0b38717525b9fd3d3";
+          hash = "sha256-d0j+TZEht3S92uFffF+2k4DtcSvJKAGrUs6pCJrSdZU=";
         };
 
         patches = [
@@ -63,28 +64,30 @@ let
         vendorHash = "sha256-P3zSnZdTM1eaFGAXUlv6IMsVEEXVA+E+mssj4O2CqeU=";
       };
     in
-    {
-      VisualEditor = null;
-      # TODO: Enable for template parameters
-      # https://www.mediawiki.org/wiki/Extension:TemplateData
-      TemplateData = null;
-      # TODO: update extensions
-      PluggableAuth = fetchFromGitHub {
-        owner = "wikimedia";
-        repo = "mediawiki-extensions-PluggableAuth";
-        rev = "a4f29ad82ef08112b6b3be64a22646f07f3f77b4";
-        hash = "sha256-o75vLmVgh9XjfW1gJT/OjP94ZJBPHpVqcJrBIOszpYw";
+    lib.trivial.throwIfNot ((lib.versions.majorMinor mediawiki.version) == extensionsTargetVersion)
+      "Extensions were resolved for ${extensionsTargetVersion} but Mediawiki is at ${mediawiki.version}"
+      {
+        VisualEditor = null;
+        # TODO: Enable for template parameters
+        # https://www.mediawiki.org/wiki/Extension:TemplateData
+        TemplateData = null;
+        # TODO: update extensions
+        PluggableAuth = fetchFromGitHub {
+          owner = "wikimedia";
+          repo = "mediawiki-extensions-PluggableAuth";
+          rev = "1224083a4ecb8f12b9198921f6dc5a09acaa494c";
+          hash = "sha256-lxMnJzr2nwrFXH8ITBbu1pE4kcNjKOSD4FUucscki8o=";
+        };
+        UserMerge = fetchFromGitHub {
+          owner = "wikimedia";
+          repo = "mediawiki-extensions-UserMerge";
+          rev = "2724d201ad5ed708aa88bcee26865f94394f58dd";
+          hash = "sha256-O6wQ97qAzVwpoI7PGG5XdZnRIRUVnSdM25r1ir3opo8=";
+        };
+        # composer.lock added in patch
+        # generated with `composer update --no-dev` using nixpkgs#php83Packages.composer
+        WSOAuth = "${wsoAuth}/share/php/WSOAuth";
       };
-      UserMerge = fetchFromGitHub {
-        owner = "wikimedia";
-        repo = "mediawiki-extensions-UserMerge";
-        rev = "78058904c084903bfc8d589e6d94cc0300e006fd";
-        hash = "sha256-a26trVZ4kf/mrW1tGXSIlP8LUgWWXYHS4B3Qb1IM+Bw=";
-      };
-      # composer.lock added in patch
-      # generated with `composer update --no-dev` using nixpkgs#php83Packages.composer
-      WSOAuth = "${wsoAuth}/share/php/WSOAuth";
-    };
   icon = ./bee.svg;
 in
 stdenvNoCC.mkDerivation rec {
