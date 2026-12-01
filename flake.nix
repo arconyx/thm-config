@@ -26,6 +26,10 @@
       url = "github:arconyx/thm-modpack";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-github-actions = {
+      url = "github:nix-community/nix-github-actions";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -37,6 +41,7 @@
       pre-commit-hooks,
       nix-minecraft,
       thm-modpack,
+      nix-github-actions,
       ...
     }:
     let
@@ -80,6 +85,8 @@
 
       formatter = forAllSystems (system: (pkgsForSystem system).nixfmt-tree);
 
+      githubActions = nix-github-actions.lib.mkGithubMatrix { checks = self.packages; };
+
       nixosConfigurations.hive = nixpkgs.lib.nixosSystem {
         modules = baseModules ++ [
           ./hosts/hive
@@ -108,7 +115,7 @@
           nbted = pkgs.callPackage ./units/minecraft/nbted.nix { };
           forever-modpack = nix-minecraft.legacyPackages.${system}.fetchPackwizModpack {
             src = ./hosts/hive/minecraft/servers/forever/packwiz;
-            packHash = nixpkgs.lib.fakeHash;
+            # packHash = nixpkgs.lib.fakeHash;
           };
           mediawiki = unstablePkgs.callPackage ./hosts/th-wiki/wiki/mediawiki.nix {
             php = unstablePkgs.php83;

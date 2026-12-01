@@ -1,23 +1,19 @@
-name: Test
+name: Nix Flake Check
 
 on:
     push:
     pull_request:
 
-permissions: {}
+permissions:
+    contents: read
 
 jobs:
     build:
         runs-on: ubuntu-latest
-        permissions:
-            contents: read
-
         steps:
             - name: Checkout
               uses: actions/checkout@v6.1.0
-
             - name: Install nix
               uses: canidae-solutions/lix-quick-install-action@v5.0.0
-
-            - name: Check
+            - name: Check flake
               run: nix flake check --all-systems --show-trace

@@ -3,15 +3,18 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/check.yml':
+        - 'actions/checkout@v6.1.0'
+        - 'canidae-solutions/lix-quick-install-action@v5.0.0'
     '.github/workflows/dependabot-merge.yml':
         - 'dependabot/fetch-metadata@v3.1.0'
+    '.github/workflows/nix-github-actions.yml':
+        - 'actions/checkout@v6.1.0'
+        - 'canidae-solutions/lix-quick-install-action@v5.0.0'
     '.github/workflows/refresh.yml':
         - 'actions/checkout@v6.1.0'
         - 'canidae-solutions/lix-quick-install-action@v5.0.0'
         - 'nix-community/cache-nix-action@v7.0.2'
-    '.github/workflows/test.yml':
-        - 'actions/checkout@v6.1.0'
-        - 'canidae-solutions/lix-quick-install-action@v5.0.0'
 dependencies:
     'actions/checkout@v6.1.0':
         ref: 'v6.1.0'
