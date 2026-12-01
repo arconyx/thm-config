@@ -12,7 +12,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout
-              uses: actions/checkout@v6.1.0
+              uses: actions/checkout@v7.0.1
             - name: Install nix
               uses: canidae-solutions/lix-quick-install-action@v5.0.0
             - name: Check flake
