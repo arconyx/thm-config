@@ -61,7 +61,7 @@ let
         # it doesn't like the missing name and description fields
         composerStrictValidation = false;
 
-        vendorHash = "sha256-P3zSnZdTM1eaFGAXUlv6IMsVEEXVA+E+mssj4O2CqeU=";
+        vendorHash = "sha256-DEOpVLCAAb0qHf0YdYWiQg/mH6GmfaKZKFYO8QX1sHE=";
       };
     in
     lib.trivial.throwIfNot ((lib.versions.majorMinor mediawiki.version) == extensionsTargetVersion)
