@@ -3,6 +3,8 @@ name: Build Nix Packages
 on:
   pull_request:
   push:
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -42,6 +44,6 @@ jobs:
     steps:
       - name: Check build matrix status
         if: ${{ needs.nix-build.result != 'success' }}
-    run: |
+        run: |
           echo "nix-build finished with status: ${{ needs.nix-build.result }}"
           exit 1
