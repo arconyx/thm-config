@@ -16,6 +16,6 @@ jobs:
             - name: Checkout
               uses: actions/checkout@v7.0.1
             - name: Install nix
-              uses: samueldr/lix-gha-installer-action@v2026-06-15
+              uses: samueldr/lix-gha-installer-action@latest
             - name: Check flake
               run: nix flake check --all-systems --show-trace
