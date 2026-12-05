@@ -13,13 +13,12 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
-
-    permissions:
-      contents: write
-
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -39,7 +38,7 @@ jobs:
             cd hosts/hive/minecraft/servers/forever/packwiz
             nix develop --command packwiz refresh
 
-      - name: Commit any changes
+      - name: Check for changes
         run: |
             if [[ `git status --porcelain` ]]; then
               echo "Packwiz hash has changed. Packwiz must be refreshed and the nix FOD hash updated."
