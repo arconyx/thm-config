@@ -45,8 +45,8 @@ let
         src = fetchFromGitHub {
           owner = "wikimedia";
           repo = "mediawiki-extensions-WSOAuth";
-          rev = "63da4d1e21cec7d9af97e3a0b38717525b9fd3d3";
-          hash = "sha256-d0j+TZEht3S92uFffF+2k4DtcSvJKAGrUs6pCJrSdZU=";
+          rev = "948e14304d52f8bc8d50269d8a98f5cb8c6915b0";
+          hash = "sha256-Ff4lXm5m1VIxiUwFDBuMUFiINSb6srDCdALtnYJOPfc=";
         };
 
         patches = [
@@ -55,13 +55,15 @@ let
 
         # Generated with `composer update --no-install --no-dev`
         # in a local clone of the repo with the Discord patch applied
+        # Don't forget to copy the file into the repo - it isn't
+        # included in the patch!
         composerLock = ./wsoauth/wsoauth-composer.lock;
 
         # manually test validation with `composer validate`
         # it doesn't like the missing name and description fields
         composerStrictValidation = false;
 
-        vendorHash = "sha256-DEOpVLCAAb0qHf0YdYWiQg/mH6GmfaKZKFYO8QX1sHE=";
+        vendorHash = "sha256-EabIZBApaKAMK/aTel7GuITlPOngnuf643ObGCyTUVM=";
       };
     in
     lib.trivial.throwIfNot ((lib.versions.majorMinor mediawiki.version) == extensionsTargetVersion)
@@ -75,14 +77,14 @@ let
         PluggableAuth = fetchFromGitHub {
           owner = "wikimedia";
           repo = "mediawiki-extensions-PluggableAuth";
-          rev = "1224083a4ecb8f12b9198921f6dc5a09acaa494c";
-          hash = "sha256-lxMnJzr2nwrFXH8ITBbu1pE4kcNjKOSD4FUucscki8o=";
+          rev = "db5d47ca22a85eac795ee11791cbdf5a7922c0bf";
+          hash = "sha256-5+rGdIPLnooOJ2HZ7XnUpr2Ejfjuxw93h7U0Xc1OAVY=";
         };
         UserMerge = fetchFromGitHub {
           owner = "wikimedia";
           repo = "mediawiki-extensions-UserMerge";
-          rev = "2724d201ad5ed708aa88bcee26865f94394f58dd";
-          hash = "sha256-O6wQ97qAzVwpoI7PGG5XdZnRIRUVnSdM25r1ir3opo8=";
+          rev = "7bbaf029db877616199cae0c5bdc9279973ad9dd";
+          hash = "sha256-4sEGJ9IdLRvPLieuVypGPlSHX8ekNh9iH2dRAk7wEd0=";
         };
         # composer.lock added in patch
         # generated with `composer update --no-dev` using nixpkgs#php83Packages.composer

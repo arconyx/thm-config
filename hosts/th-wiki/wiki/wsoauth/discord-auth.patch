@@ -1,23 +1,20 @@
 diff --git a/composer.json b/composer.json
-index 16c27b9..b4106ce 100644
+index 480138e121..e18350ba2d 100644
 --- a/composer.json
 +++ b/composer.json
-@@ -1,7 +1,8 @@
+@@ -1,5 +1,6 @@
  {
  	"require": {
++		"wohali/oauth2-discord-new": "^1.2",
  		"mediawiki/oauthclient": "^2.3",
--		"league/oauth2-facebook": "^2.0"
-+		"league/oauth2-facebook": "^2.0",
-+		"wohali/oauth2-discord-new": "^1.2"
+ 		"league/oauth2-facebook": "^2.0"
  	},
- 	"require-dev": {
- 		"mediawiki/mediawiki-codesniffer": "48.0.2",
 diff --git a/src/AuthenticationProvider/DiscordAuth.php b/src/AuthenticationProvider/DiscordAuth.php
 new file mode 100644
-index 0000000..2e77026
+index 0000000000..2e77026315
 --- /dev/null
 +++ b/src/AuthenticationProvider/DiscordAuth.php
-@@ -0,0 +1,129 @@
+@@ -0,0 +1,129 @@ class DiscordAuth extends AuthProvider {
 +<?php
 +
 +namespace WSOAuth\AuthenticationProvider;
