@@ -3,7 +3,6 @@
   lib,
   # base package to modify
   mediawiki,
-  lndir,
 
   # tools
   symlinkJoin,
@@ -76,14 +75,12 @@ let
         TemplateData = null;
         # TODO: update extensions
         PluggableAuth = fetchFromGitHub {
-          name = "PluggableAuth";
           owner = "wikimedia";
           repo = "mediawiki-extensions-PluggableAuth";
           rev = "db5d47ca22a85eac795ee11791cbdf5a7922c0bf";
           hash = "sha256-5+rGdIPLnooOJ2HZ7XnUpr2Ejfjuxw93h7U0Xc1OAVY=";
         };
         UserMerge = fetchFromGitHub {
-          name = "UserMerge";
           owner = "wikimedia";
           repo = "mediawiki-extensions-UserMerge";
           rev = "7bbaf029db877616199cae0c5bdc9279973ad9dd";
@@ -104,14 +101,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
   inherit skins extensions;
 
-  nativeBuildInputs = [ lndir ];
-
   installPhase = ''
     mkdir -p $out
-    lndir -silent $src $out/
+    cp -r * $out/
 
-    rm $out/share/mediawiki/includes/config-schema.php
-    cp $src/share/mediawiki/includes/config-schema.php $out/share/mediawiki/includes/config-schema.php
     substituteInPlace $out/share/mediawiki/includes/config-schema.php \
       --replace-fail "/usr/bin/" "${toolsPath}/bin/" \
       --replace-fail "\$path/" "${toolsPath}/bin/"
@@ -121,11 +114,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     ln -s ${icon} $out/share/mediawiki/resources/assets/icon.svg
 
     # Try removing directories before copying to allow overwriting any builtin
-    # extension or skin.
+    # extension or skin. We copy instead of symlinking because we want to avoid
+    # dragging the root mediawiki into the final closure
     ${lib.concatStringsSep "\n" (
       lib.mapAttrsToList (k: v: ''
         rm -rf $out/share/mediawiki/skins/${k}
-        ln -s ${
+        cp -r ${
           if v != null then v else "$src/share/mediawiki/skins/${k}"
         } "$out/share/mediawiki/skins/${k}"
       '') skins
@@ -134,10 +128,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     ${lib.concatStringsSep "\n" (
       lib.mapAttrsToList (k: v: ''
         rm -rf $out/share/mediawiki/extensions/${k}
-        ln -s ${
+        cp -r ${
           if v != null then v else "$src/share/mediawiki/extensions/${k}"
         } "$out/share/mediawiki/extensions/${k}"
       '') extensions
     )}
   '';
+
+  outputChecks.out.disallowedRequisites = [ mediawiki ];
 })
