@@ -92,9 +92,9 @@ let
       };
   icon = ./bee.svg;
 in
-stdenvNoCC.mkDerivation rec {
+stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "mediawiki-full";
-  inherit (src) version;
+  inherit (finalAttrs.src) version;
 
   src = mediawiki;
 
@@ -136,4 +136,4 @@ stdenvNoCC.mkDerivation rec {
   '';
 
   outputChecks.out.disallowedRequisites = [ mediawiki ];
-}
+})
