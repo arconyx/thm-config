@@ -18,6 +18,11 @@
     #        = 1GB
     #          KB     MB     GB
     min-free = 1024 * 1024 * 1024;
+
+    substituters = [ "http://nix-cache-thm.tail564508.ts.net" ];
+    trusted-public-keys = [
+      "nix-cache-thm.tail564508.ts.net:+P9LawQfetAIT1EqN9o4UdJcA9LcgrepJqBgtmtwkZo="
+    ];
   };
 
   # Perform garbage collection to maintain low disk usage
