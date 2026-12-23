@@ -14,6 +14,10 @@
       "coerce-integers"
     ];
     use-xdg-base-directories = true;
+    # This doesn't support a nice units suffix :(
+    #        = 1GB
+    #          KB     MB     GB
+    min-free = 1024 * 1024 * 1024;
   };
 
   # Perform garbage collection to maintain low disk usage
