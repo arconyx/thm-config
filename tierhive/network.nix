@@ -7,12 +7,7 @@
 
   systemd.network.enable = true;
 
-  services.resolved.enable = false;
-  environment.etc."resolv.conf".text = ''
-    # tailscale DNS won't work
-    nameserver 1.1.1.1
-    nameserver 1.0.0.1
-  '';
+  services.resolved.enable = true;
 
   services.openssh.enable = false;
   services.tailscale = {
