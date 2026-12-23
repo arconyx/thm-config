@@ -7,6 +7,7 @@
   # Use Lix
   nix.package = pkgs.lixPackageSets.latest.lix;
 
+  nix.buildLogRetention = "7d";
   nix.registry = lib.mkForce { };
 
   nix.settings = {
