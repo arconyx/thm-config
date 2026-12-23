@@ -1,10 +1,13 @@
 {
+  lib,
   pkgs,
   ...
 }:
 {
   # Use Lix
   nix.package = pkgs.lixPackageSets.latest.lix;
+
+  nix.registry = lib.mkForce { };
 
   nix.settings = {
     auto-optimise-store = true;
