@@ -16,7 +16,9 @@
       "nix-command"
       "flakes"
       "coerce-integers"
+      "cgroups"
     ];
+    use-cgroups = true;
     use-xdg-base-directories = true;
     # This doesn't support a nice units suffix :(
     #        = 1GB
@@ -35,5 +37,14 @@
     dates = "weekly";
     persistent = true;
     options = "--delete-older-than 7d";
+  };
+
+  systemd.slices.system-lix = {
+    overrideStrategy = "asDropIn";
+    sliceConfig = {
+      CPUQuota = "80%";
+      MemoryHigh = "50%";
+      MemoryMax = "85%";
+    };
   };
 }
