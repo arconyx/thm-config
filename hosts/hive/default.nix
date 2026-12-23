@@ -20,12 +20,6 @@
 
   networking.hostName = "hive"; # Define your hostname.
 
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "nz";
-    variant = "";
-  };
-
   system.autoUpgrade = {
     enable = true;
     flake = "github:arconyx/thm-config";
