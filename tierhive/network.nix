@@ -14,10 +14,7 @@
     enable = true;
     disableTaildrop = true;
     disableUpstreamLogging = true;
-    extraSetFlags = [
-      "--ssh"
-      "--accept-dns=false"
-    ];
+    extraSetFlags = [ "--ssh" ];
   };
   systemd.services.tailscaled.environment.GOGC = "10";
 
