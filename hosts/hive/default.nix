@@ -29,6 +29,19 @@
     operation = "switch";
   };
 
+  services.harmonia.cache = {
+    enable = true;
+    signKeyPaths = [ "/etc/harmonia/harmonia.secret" ];
+    settings = {
+      bind = "unix:/run/harmonia/socket";
+    };
+  };
+
+  services.tailscale.serve = {
+    enable = true;
+    services.nix-cache-thm.endpoints."tcp:80" = "unix:/run/harmonia/socket";
+  };
+
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
   # on your system were taken. It‘s perfectly fine and recommended to leave
