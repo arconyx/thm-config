@@ -1,4 +1,4 @@
-{ ... }: {
+{ pkgs, ... }: {
   imports = [
     ./backup.nix
     # ./cloudinit.nix
@@ -8,4 +8,6 @@
     ./shrink-closure.nix
     ./tierhive.nix
   ];
+
+  environment.systemPackages = [ pkgs.htop ];
 }
