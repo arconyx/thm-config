@@ -40,7 +40,7 @@
   };
 
   systemd.slices.system-lix = {
-    overrideStrategy = "asDropIn";
+    overrideStrategy = "asDropin";
     sliceConfig = {
       CPUQuota = "80%";
       MemoryHigh = "50%";
