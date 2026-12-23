@@ -35,7 +35,7 @@
     enable = true;
     signKeyPaths = [ "/etc/harmonia/harmonia.secret" ];
     settings = {
-      bind = "unix:/run/harmonia/socket";
+      bind = "http://unix:/run/harmonia/socket";
     };
   };
 
