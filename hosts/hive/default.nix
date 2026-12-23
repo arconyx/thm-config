@@ -27,6 +27,8 @@
     fixedRandomDelay = true;
     randomizedDelaySec = "3h";
     operation = "switch";
+    # I worry it won't come back up but this will apply kernel fixes as needed
+    allowReboot = true;
   };
 
   services.harmonia.cache = {
