@@ -16,7 +16,7 @@
 let
   # stuff added to path at runtime
   toolsPath = symlinkJoin {
-    name = "mediawiki-path";
+    name = "mediawiki-external-tools";
     paths = [
       diffutils
       imagemagick
@@ -25,11 +25,11 @@ let
 
   # Attribute set of paths whose content is copied to the {file}`skins`
   # subdirectory of the MediaWiki installation in addition to the default skins.
-  # types.attrsOf types.path
+  # types.attrsOf types.nullOr types.path
   skins = {
-    MonoBook = "${mediawiki}/share/mediawiki/skins/MonoBook";
-    Timeless = "${mediawiki}/share/mediawiki/skins/Timeless";
-    Vector = "${mediawiki}/share/mediawiki/skins/Vector";
+    MonoBook = null;
+    Timeless = null;
+    Vector = null;
   };
 
   # Attribute set of paths whose content is copied to the {file}`extensions`
@@ -113,21 +113,27 @@ stdenvNoCC.mkDerivation rec {
     rm -rf $out/share/mediawiki/resources/assets/icon.svg
     ln -s ${icon} $out/share/mediawiki/resources/assets/icon.svg
 
-    # try removing directories before symlinking to allow overwriting any builtin extension or skin
+    # Try removing directories before copying to allow overwriting any builtin
+    # extension or skin. We copy instead of symlinking because we want to avoid
+    # dragging the root mediawiki into the final closure
     ${lib.concatStringsSep "\n" (
       lib.mapAttrsToList (k: v: ''
         rm -rf $out/share/mediawiki/skins/${k}
-        ln -s ${v} $out/share/mediawiki/skins/${k}
+        cp -r ${
+          if v != null then v else "$src/share/mediawiki/skins/${k}"
+        } "$out/share/mediawiki/skins/${k}"
       '') skins
     )}
 
     ${lib.concatStringsSep "\n" (
       lib.mapAttrsToList (k: v: ''
         rm -rf $out/share/mediawiki/extensions/${k}
-        ln -s ${
+        cp -r ${
           if v != null then v else "$src/share/mediawiki/extensions/${k}"
-        } $out/share/mediawiki/extensions/${k}
+        } "$out/share/mediawiki/extensions/${k}"
       '') extensions
     )}
   '';
+
+  outputChecks.out.disallowedRequisites = [ mediawiki ];
 }
