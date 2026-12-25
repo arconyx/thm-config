@@ -35,13 +35,13 @@
     enable = true;
     signKeyPaths = [ "/etc/harmonia/harmonia.secret" ];
     settings = {
-      bind = "http://unix:/run/harmonia/socket";
+      bind = "unix:/run/harmonia/socket";
     };
   };
 
   services.tailscale.serve = {
     enable = true;
-    services.nix-cache-thm.endpoints."tcp:80" = "unix:/run/harmonia/socket";
+    services.nix-cache-thm.endpoints."tcp:80" = "http://unix:/run/harmonia/socket";
   };
 
   # This value determines the NixOS release from which the default
