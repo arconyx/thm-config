@@ -407,7 +407,7 @@ in
         ProtectKernelLogs = true;
         ProtectControlGroups = true;
         ProtectKernelModules = true;
-        SystemCallArchitecture = "native";
+        SystemCallArchitectures = "native";
         RestrictNamespaces = true;
         RestrictSUIDSGID = true;
         ProtectHostname = true;
